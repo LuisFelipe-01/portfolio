@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-Br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luis Felipe</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+
+        <a href="./index.html" class="header__logo">Luis Felipe</a>
+
+        <nav class="header__nav">
+            <ul class="header__nav-ul">
+                <li class="header__nav-li">
+                    <a href="#hero__section" class="header__nav-links">Inicio</a>
+                </li>
+
+                <li class="header__nav-li">
+                    <a href="#about__section" class="header__nav-links">Sobre</a>
+                </li>
+
+                <li class="header__nav-li">
+                    <a href="#form__section" class="header__nav-links">Contato</a>
+                </li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- HERO -->
+    <main class="hero">
+
+        <!-- HERO SECTION -->
+        <section class="hero__section" id="hero__section">
+            <div class="hero__section-img">
+
+                <img src="./images/LogoLuisFelipe.jpg" alt="">
+
+            </div>
+            <div class="hero__section-content">
+
+                <p class="hero__section-content--about">Olá, sou o Luis.</p>
+
+                <h1 class="hero__section-content--title">Estudante de <span>Desenvolvimento de Sistemas</span> no
+                    <b>SENAI</b>.
+                </h1>
+
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about__section" id="about__section">
+            <span class="about__section-about">Sobre Mim</span>
+
+            <p class="about__section-description">
+                Estudante de <span>Desenvolvimento de SIstemas</span> no <b>SENAI</b>, concluindo o 1º semestre com foco
+                em lógica de programação, planejamento de interfaces (<span>UI/UX</span>) e desenvolvimento web
+                (<span>HTML5 e CSS3</span>) e back-end (<span>TypeScript, PostgreSQL</span>). Busco aplicar boas
+                práticas de código limpo e semântico para criar soluções digitais funcionais, organizadas e centradas no
+                usuário.
+            </p>
+        </section>
+
+        <section class="form__section" id="form__section">
+            <p class="form__section-contact"><span>Entre</span> em contato</p>
+
+            <div class="form__section-grouped">
+
+                <div class="form__section-data">
+
+                    <fieldset class="name">
+
+                        <input class="input__name" type="text" name="name" id="name" placeholder="Nome" required>
+
+                    </fieldset>
+
+                    <fieldset class="email">
+
+                        <input class="input__email" type="email" name="email" id="email" placeholder="exemplo@email.com"
+                            required>
+
+                    </fieldset>
+
+                    <fieldset class="subject">
+
+                        <input class="input__subject" type="text" name="text" id="text" placeholder="Assunto" required>
+
+                    </fieldset>
+
+                </div>
+
+                <div class="form__section-message">
+
+                    <filedset class="message">
+
+                        <textarea class="text__message" name="message" id="message" placeholder="Mensagem"
+                            required></textarea>
+
+                    </filedset>
+
+                </div>
+
+            </div>
+
+            <button class="form__section-btn" onclick="alert('DADOS ENVIADOS COM SUCESSO')">
+                SEND MESSAGE
+            </button>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <a href="./index.html">Luis Felipe</a>
+
+        <p class="footer__copyright"> © 2026 Luis Felipe</p>
+
+        <a href="https://wa.me/5519984418217" target="_blank">(19) 98441-8217</a>
+    </footer>
+
+</body>
+
+</html>

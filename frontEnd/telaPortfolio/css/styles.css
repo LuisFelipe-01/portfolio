@@ -1,0 +1,260 @@
+@font-face {
+    font-family: "jost";
+    src: url(../fonts/Jost-VariableFont_wght.ttf);
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    list-style: none;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    scroll-behavior: smooth;
+}
+
+/* CABEÇALHO */
+.header {
+    width: 100%;
+    height: 100px;
+    background-color: transparent;
+    backdrop-filter: blur(20px);
+    position: fixed;
+    top: 0;
+    padding: 50px;
+    font-family: "jost";
+    box-shadow: 1px 20px 30px #8400B1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header__logo {
+    color: #ffffff;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.header__logo:hover {
+    color: #8400B1;
+}
+
+.header__nav-ul {
+    display: flex;
+    gap: 50px;
+}
+
+.header__nav-links {
+    color: #ffffff;
+    font-size: 1rem;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+
+.header__nav-links:hover {
+    color: #8400B1;
+}
+
+/* =============================================================== */
+
+/* HERO SECTION */
+.hero {
+    width: 100%;
+    margin-top: 150px;
+    padding: 100px;
+}
+
+.hero__section {
+    display: flex;
+    align-items: center;
+}
+
+.hero__section-img,
+.hero__section-content {
+    width: 50%;
+}
+
+.hero__section-img {
+    display: flex;
+    justify-content: center;
+}
+
+.hero__section-img img {
+    width: 65%;
+    border: 20px solid #8400B1;
+    border-radius: 14px;
+    transition: box-shadow 0.3s ease;
+}
+
+.hero__section-img img:hover {
+    box-shadow: 15px 10px 150px #ffffff89;
+}
+
+.hero__section-content {
+    font-family: "jost";
+    color: #ffffff;
+}
+
+.hero__section-content--about {
+    font-size: 1.8rem
+}
+
+.hero__section-content--title {
+    font-size: 2.5rem;
+    font-weight: 450;
+}
+
+.hero__section-content--title span {
+    color: #8400B1;
+}
+
+/* =============================================================== */
+
+/* ABOUT SECTION */
+.about__section {
+    width: 100%;
+    margin-top: 200px;
+    color: #ffffff;
+    font-family: "jost";
+}
+
+.about__section-about {
+    color: #8400B1;
+    font-size: 2.8rem;
+    text-transform: uppercase;
+}
+
+.about__section-description {
+    font-size: 2rem;
+}
+
+.about__section-description span {
+    color: #8400B1;
+}
+
+/* =============================================================== */
+
+
+/* FORM SECTION */
+.form__section {
+    width: 100%;
+    margin-top: 200px;
+    background-color: transparent;
+    border: 1px solid #8400B1;
+    border-radius: 14px;
+    padding: 30px;
+}
+
+.form__section-data,
+.form__section-message {
+    width: 50%;
+}
+
+.form__section-contact {
+    font-family: "jost";
+    color: #ffffff;
+    font-size: 2rem;
+}
+
+.form__section-contact span {
+    color: #8400B1;
+}
+
+.form__section-grouped {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.name,
+.email,
+.subject {
+    border-color: transparent;
+    margin-right: 30px;
+    margin-top: 30px;
+
+}
+
+.input__name,
+.input__email,
+.input__subject {
+    padding: 14px;
+    width: 100%;
+    color: #ffffff;
+    border-radius: 12px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: transparent;
+    border-color: #af1fdf;
+}
+
+.text__message {
+    padding: 15px;
+    width: 100%;
+    height: 150px;
+    border-radius: 12px;
+    background-color: transparent;
+    border-color: #8400B1;
+    color: #ffffff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input__name:focus,
+.input__email:focus,
+.input__subject:focus,
+.text__message:focus {
+    box-shadow: 2px 2px 20px #ffffff;
+    outline: none;
+    border-color: #ffffff;
+}
+
+.form__section-btn {
+    width: 100%;
+    height: 30px;
+    background-color: #2A2A2A;
+    cursor: pointer;
+    transition: color 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    background-color: 14px;
+    margin-top: 20px;
+}
+
+.form__section-btn:hover {
+    color: #ffffff;
+    box-shadow: 0px 2px 20px #5e5d5d;
+}
+
+.footer {
+    width: 100%;
+    height: 100px;
+    background-color: transparent;
+    color: #ffffff;
+    padding: 50px;
+    font-family: "Jost";
+    border-top: 1px solid grey;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer a {
+    transition: color 0.3s ease;
+    color: #ffffff;
+}
+
+.footer a:hover {
+    color: #8400B1;
+}
+
+.footer__copyright {
+    font-size: 0.67rem;
+    color: #8400B1;
+}

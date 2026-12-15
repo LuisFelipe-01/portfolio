@@ -74,7 +74,7 @@
 
                     <p class="hero__section-card--desc">Use suas credenciais para continuar.</p>
 
-                    <form action="/portfolio" method="post">
+                    <form id="form-login">
                         <div class="email">
                             <label for="email">E-mail</label>
                             <input type="email" name="email" id="email" placeholder="seuemail@exemplo.com" required>
@@ -167,6 +167,34 @@
 
         // Inicia o loop de animação fluida
         animate();
+
+
+
+        const form = document.getElementById("form-login");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault(); // impede o envio padrão
+
+            const email = document.getElementById("email").value;
+            const senha = document.getElementById("senha").value;
+
+            try {
+                const resposta = await fetch("http://localhost:8081/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, senha })
+                });
+
+                if (resposta.ok) {
+                    window.location.href = "./telaPortfolio/index.html"; // sua tela pronta
+                } else {
+                    const erro = await resposta.json();
+                    alert(erro.erro ?? "E-mail ou senha inválidos");
+                }
+            } catch {
+                alert("Não foi possível conectar ao servidor");
+            }
+        });
     </script>
 
 
