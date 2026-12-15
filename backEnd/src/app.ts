@@ -12,6 +12,6 @@ app.use(express.json());
 app.use(clienteRoutes);
 
 app.listen(PORT, () => {
-    console.log("O servidor está rodando em localhost" + PORT);
+    console.log("O servidor está rodando em localhost:" + PORT);
 
 })

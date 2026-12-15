@@ -10,9 +10,9 @@ const registerClienteSchema = z.object({
 
     email: z.string().trim().min(6).includes("@"),
 
-    telefone: z.string().trim().min(10),
+    telefone: z.string().trim().transform(v => v.replace(/\D/g, "")).pipe(z.string().min(10, "Telefone inválido")),
 
-    cpf: z.string().trim().min(11),
+    cpf: z.string().trim().transform(v => v.replace(/\D/g, "")).pipe(z.string().length(11, "O CPF deve ter 11 dígitos")),
 
     senha: z.string().trim().min(8)
 })
@@ -30,7 +30,7 @@ class ClienteController {
 
             const { nome, email, telefone, cpf, senha } = registerClienteSchema.parse(req.body);
 
-            const clienteExistente = await ClienteRepository.buscarCpfExistente(cpf);
+            const clienteExistente = await ClienteRepository.buscarCpf(cpf);
 
             if (clienteExistente) {
                 res.status(400).json({ erro: "Este cliente já existe" });
@@ -38,12 +38,13 @@ class ClienteController {
             }
 
             const cliente = new Cliente(nome, email, telefone, cpf, senha);
+            const senhaHash = await bcrypt.hash(cliente.senha, 10);
 
-            const clienteCriado = await ClienteRepository.cadastar(cliente)
+            const clienteCriado = await ClienteRepository.cadastar(cliente, senhaHash)
 
             res.status(201).json({
                 mensagem: "Cliente cadastrado com sucesso",
-                clienteCriado
+                cliente: { id: clienteCriado.id, nome: clienteCriado.nome, email: clienteCriado.email }
             });
 
         } catch (error) {
@@ -64,9 +65,9 @@ class ClienteController {
                 return;
             }
 
-            console.error("erro capturado ao cadastrar carro:", error);
+            console.error("erro capturado ao cadastrar cliente:", error);
             res.status(500).json({
-                erro: "Erro interno no servidor ao cadastrar um veículo"
+                erro: "Erro interno no servidor ao cadastrar um cliente"
             });
 
         }
@@ -107,9 +108,9 @@ class ClienteController {
                 return;
             }
 
-            console.error("erro capturado ao cadastrar carro:", error);
+            console.error("erro capturado ao cadastrar cliente:", error);
             res.status(500).json({
-                erro: "Erro interno no servidor ao cadastrar um veículo"
+                erro: "Erro interno no servidor ao cadastrar um cliente"
             });
         }
     }

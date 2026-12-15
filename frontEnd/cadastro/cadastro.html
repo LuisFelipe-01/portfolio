@@ -193,14 +193,17 @@
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
 
+            const nome = document.getElementById("name").value;
             const email = document.getElementById("email").value;
+            const telefone = document.getElementById("telefonme").value;
+            const cpf = document.getElementById("cpf").value;
             const senha = document.getElementById("senha").value;
 
             try {
                 const resposta = await fetch("http://localhost:8081/clientes", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ email, senha })
+                    body: JSON.stringify({ nome, email, telefone, cpf, senha })
                 });
 
                 if (resposta.ok) {

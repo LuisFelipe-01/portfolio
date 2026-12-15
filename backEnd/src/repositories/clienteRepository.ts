@@ -1,4 +1,3 @@
-import { create } from "node:domain";
 import prisma from "../database/prisma.js";
 
 import Cliente from "../models/Cliente.js";
@@ -17,7 +16,7 @@ export default class ClienteRepository {
         return prisma.cliente.findFirst({
             where: {
                 email: {
-                    contains: pEmail,
+                    equals: pEmail,
                     mode: "insensitive"
                 }
             }
@@ -32,27 +31,15 @@ export default class ClienteRepository {
         })
     }
 
-    static async buscarCpfExistente(pCpf: string) {
-        const cliente = await prisma.cliente.findFirst({
-            where: {
-                cpf: {
-                    contains: pCpf,
-                    mode: "insensitive",
-                }
-            }
-        })
 
-        return cliente;
-    }
-
-    static async cadastar(cliente: Cliente) {
+    static async cadastar(cliente: Cliente, senhaHash: string) {
         const clienteCriado = await prisma.cliente.create({
             data: {
                 nome: cliente.nome,
                 email: cliente.email,
                 telefone: cliente.telefone,
                 cpf: cliente.cpf,
-                senha: cliente.senha
+                senha: senhaHash
             }
         });
 

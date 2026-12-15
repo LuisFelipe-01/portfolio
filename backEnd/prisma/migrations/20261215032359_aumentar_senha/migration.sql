@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Cliente" ALTER COLUMN "senha" SET DATA TYPE VARCHAR(255);

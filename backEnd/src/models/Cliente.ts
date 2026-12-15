@@ -79,7 +79,7 @@ export default class Cliente {
     public set cpf(novoCpf : string) {
         
         if (novoCpf.trim().length < 11) {
-            throw new Error("O cpf deve conter pelo menos 8 caracteres")
+            throw new Error("O cpf deve conter pelo menos 11 caracteres")
         }
         
         this._cpf = novoCpf;
