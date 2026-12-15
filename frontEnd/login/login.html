@@ -195,6 +195,9 @@
                     storage.setItem("clienteNome", dados.cliente.nome);
 
                     window.location.href = "../telaPortfolio/index.html";
+                } else {
+                    const erro = await resposta.json();
+                    alert(erro.erro ?? "E-mail ou senha inválidos");
                 }
             } catch {
                 alert("Não foi possível conectar ao servidor");

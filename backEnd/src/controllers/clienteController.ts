@@ -37,7 +37,7 @@ class ClienteController {
                 return;
             }
 
-            if (await ClienteRepository.buscarEmail) {
+            if (await ClienteRepository.buscarEmail(email)) {
                 res.status(400).json({ erro: "Este e-mail já está cadastrado" });
                 return;
             }

@@ -10,18 +10,21 @@
             window.location.href = "../login/login.html";
         }
     </script>
+
+    <script>
+        function sair() {
+            localStorage.removeItem("logado");
+            localStorage.removeItem("clienteNome");
+            sessionStorage.removeItem("logado");
+            sessionStorage.removeItem("clienteNome");
+            window.location.href = "../login/login.html";
+        }
+    </script>
+    
     <link rel="stylesheet" href="./css/styles.css">
 </head>
 
-<script>
-    function sair() {
-        localStorage.removeItem("logado");
-        localStorage.removeItem("clienteNome");
-        sessionStorage.removeItem("logado");
-        sessionStorage.removeItem("clienteNome");
-        window.location.href = "../login/login.html";
-    }
-</script>
+
 
 <body>
 
