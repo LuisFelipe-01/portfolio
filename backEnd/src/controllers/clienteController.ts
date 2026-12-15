@@ -8,7 +8,7 @@ import Cliente from "../models/Cliente.js";
 const registerClienteSchema = z.object({
     nome: z.string().trim().min(3),
 
-    email: z.string().trim().min(6).includes("@"),
+    email: z.string().trim().toLowerCase().min(6).includes("@"),
 
     telefone: z.string().trim().transform(v => v.replace(/\D/g, "")).pipe(z.string().min(10, "Telefone inválido")),
 
@@ -18,7 +18,7 @@ const registerClienteSchema = z.object({
 })
 
 const loginClienteSchema = z.object({
-    email: z.string().trim().min(8).includes("@"),
+    email: z.string().trim().toLowerCase().min(8).includes("@"),
 
     senha: z.string().trim().min(8)
 })
@@ -34,6 +34,11 @@ class ClienteController {
 
             if (clienteExistente) {
                 res.status(400).json({ erro: "Este cliente já existe" });
+                return;
+            }
+
+            if (await ClienteRepository.buscarEmail) {
+                res.status(400).json({ erro: "Este e-mail já está cadastrado" });
                 return;
             }
 

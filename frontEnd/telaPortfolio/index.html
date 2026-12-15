@@ -5,8 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Luis Felipe</title>
+    <script>
+        if (!localStorage.getItem("logado") && !sessionStorage.getItem("logado")) {
+            window.location.href = "../login/login.html";
+        }
+    </script>
     <link rel="stylesheet" href="./css/styles.css">
 </head>
+
+<script>
+    function sair() {
+        localStorage.removeItem("logado");
+        localStorage.removeItem("clienteNome");
+        sessionStorage.removeItem("logado");
+        sessionStorage.removeItem("clienteNome");
+        window.location.href = "../login/login.html";
+    }
+</script>
 
 <body>
 
@@ -17,6 +32,10 @@
 
         <nav class="header__nav">
             <ul class="header__nav-ul">
+                <li class="header__nav-li">
+                    <a href="#" class="header__nav-links" onclick="sair()">Sair</a>
+                </li>
+
                 <li class="header__nav-li">
                     <a href="#hero__section" class="header__nav-links">Inicio</a>
                 </li>

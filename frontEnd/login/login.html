@@ -101,7 +101,8 @@
 
                     <hr>
 
-                    <p class="hero__section-card--login_contact">Ainda não tem cadastro? <a href="../cadastro/cadastro.html">Cadastre-se</a></p>
+                    <p class="hero__section-card--login_contact">Ainda não tem cadastro? <a
+                            href="../cadastro/cadastro.html">Cadastre-se</a></p>
 
                 </article>
 
@@ -186,10 +187,14 @@
                 });
 
                 if (resposta.ok) {
-                    window.location.href = "../telaPortfolio/index.html"; // sua tela pronta
-                } else {
-                    const erro = await resposta.json();
-                    alert(erro.erro ?? "E-mail ou senha inválidos");
+                    const dados = await resposta.json();
+                    const manter = document.getElementById("conect").checked;
+                    const storage = manter ? localStorage : sessionStorage;
+
+                    storage.setItem("logado", "true");
+                    storage.setItem("clienteNome", dados.cliente.nome);
+
+                    window.location.href = "../telaPortfolio/index.html";
                 }
             } catch {
                 alert("Não foi possível conectar ao servidor");
