@@ -1,0 +1,407 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    font-family: "Inter", sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    background-color: #050505;
+}
+
+.header {
+    background-color: transparent;
+    width: 100%;
+    height: 100px;
+    position: fixed;
+    top: 0;
+    padding: 30px;
+    color: white;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.315);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.header__logo {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1.3rem;
+
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header__logo span {
+    color: #A600E8;
+    background-color: #a600e825;
+    padding: 8px;
+    border: 1px solid #7500ac;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    transition: background-color 0.3s ease;
+
+}
+
+.header__logo:hover span {
+    background-color: #7600ac4d;
+}
+
+.header__req {
+    color: rgb(151, 151, 151);
+    font-size: 0.8rem;
+    transition: color 0.2s ease;
+}
+
+.header__req:hover {
+    color: #A600E8;
+}
+
+.hero {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero__section {
+    display: flex;
+    gap: 30px;
+}
+
+.hero__section-content,
+.hero__section-card {
+    width: 50%;
+}
+
+.hero__section-content--area {
+    background-color: #a600e825;
+    border-radius: 12px;
+    padding: 8px 0px 8px 0px;
+    color: #A600E8;
+    width: 180px;
+    border: 1px solid #7500ac;
+    text-transform: uppercase;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.hero__section-content--title {
+    color: #ffffff;
+    margin-top: 30px;
+    font-size: 3rem;
+}
+
+.hero__section-content--title_span {
+    color: #A600E8;
+}
+
+.hero__section-content--desc {
+    color: rgb(153, 153, 153);
+    margin-top: 30px;
+    font-size: 1rem;
+}
+
+.hero__section-content-code_content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+@property --angulo {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.hero__section-content--code {
+    --borda-card: rgba(255, 255, 255, 0.11);
+
+    position: relative;
+
+    margin-top: 30px;
+    border: 2px solid var(--borda-card);
+    border-radius: 8px;
+
+    background-color: #050505;
+
+    will-change: transform;
+    transition: border-color 0.3s ease;
+
+    z-index: 1;
+}
+
+/* 1. A linha da cobrinha recortada APENAS na borda */
+.hero__section-content--code::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    /* Fica exatamente em cima dos 2px da borda */
+    border-radius: 8px;
+    padding: 2px;
+    /* Largura exata da linha da cobrinha */
+
+    background: conic-gradient(from var(--angulo),
+            transparent 70%,
+            #7500ac 88%,
+            #A600E8 96%,
+            #ffffff 100%);
+
+    /* O SEGREDO: Recorta todo o miolo e deixa só os 2px da borda visíveis */
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+    animation: girarCobrinha 4s linear infinite;
+    transition: opacity 0.4s ease;
+}
+
+/* 2. A sombra/brilho externo suave acompanhando a cobrinha por fora */
+.hero__section-content--code::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 10px;
+    padding: 4px;
+
+    background: conic-gradient(from var(--angulo),
+            transparent 70%,
+            #7500ac 88%,
+            #A600E8 96%,
+            transparent 100%);
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    filter: blur(8px);
+    opacity: 0.8;
+    pointer-events: none;
+    animation: girarCobrinha 4s linear infinite;
+    transition: opacity 0.4s ease;
+}
+
+.hero__section-content--code:hover::before,
+.hero__section-content--code:hover::after {
+    opacity: 0;
+}
+
+
+
+@keyframes girarCobrinha {
+    0% {
+        --angulo: 0deg;
+    }
+
+    100% {
+        --angulo: 360deg;
+    }
+}
+
+.hero__section-content--code_header {
+    padding: 12px;
+    width: 100%;
+    border-bottom: 2px solid var(--borda-card);
+    transition: border-color 0.3s ease;
+}
+
+.hero__section-content--code:hover {
+    --borda-card: rgba(166, 0, 232, 0.4);
+}
+
+.hero__section-content--code_header span {
+    color: rgba(153, 153, 153, 0.548);
+    margin-left: 20px;
+}
+
+
+.hero__section-content--code_object {
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.hero__section-content--code_object-span1 {
+    color: #C23CFF;
+}
+
+.hero__section-content--code_object-span2 {
+    color: #77d5ff;
+}
+
+.hero__section-content--code_object-ul {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-left: 22px;
+}
+
+.hero__section-content--code_object-li p {
+    color: #E69634;
+}
+
+.propriedades {
+    color: rgba(153, 153, 153, 0.548);
+}
+
+.virgula {
+    color: #ffffff;
+}
+
+.hero__section-content--code-closing {
+    color: #ffffff;
+    margin-top: 5px;
+}
+
+
+.hero__section-card--login {
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 16px;
+    padding: 50px;
+}
+
+.hero__section-card--login_acess {
+    color: #69188B;
+}
+
+.hero__section-card--login_title {
+    color: #ffffff;
+    margin-top: 20px;
+}
+
+.hero__section-card--desc {
+    color: #696869;
+    margin-top: 20px;
+}
+
+.email,
+.senha {
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+    position: relative;
+}
+
+.email label,
+.senha label {
+    color: #7A797A;
+}
+
+.email input,
+.senha input {
+    height: 55px;
+    width: 100%;
+    border-radius: 8px;
+    padding: 0px 0px 0px 50px;
+    margin-top: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background-color: #050505;
+    color: #ffffff;
+    transition: border-color 0.3s ease;
+}
+
+.icon {
+    position: absolute;
+    color: #666666;
+    top: 42px;
+    left: 15px;
+    transition: color 0.3s ease;
+}
+
+.email input:focus,
+.senha input:focus {
+    outline: none;
+    border-color: #7500ac;
+}
+
+.email:focus-within .icon,
+.senha:focus-within .icon {
+    color: #A600E8;
+
+}
+
+
+.checkbox__conect-grouped {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+    gap: 8px;
+
+}
+
+.checkbox__conect {
+    accent-color: #a600e8;
+}
+
+.label__conect {
+    cursor: pointer;
+    color: #6F6F6F;
+    font-size: 0.9rem;
+}
+
+.hero__section-card--login-btn {
+    width: 100%;
+    height: 50px;
+    background-color: #A600E8;
+    border: none;
+    border-radius: 12px;
+    margin-top: 20px;
+    color: #ffffff;
+    font-size: 17px;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.hero__section-card--login-btn:hover {
+    box-shadow: 0px 12px 28px #a600e863;
+    transform: translateY(-3px)
+}
+
+
+hr {
+    margin-top: 30px;
+    height: 1px;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.11);
+}
+
+.hero__section-card--login_contact {
+    color: #666666;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.hero__section-card--login_contact a {
+    color: rgb(241, 241, 241);
+    transition: color 0.3s ease;
+}
+
+.hero__section-card--login_contact a:hover {
+    color: #A600E8;
+}
+
+.copyright {
+    color: #666666;
+    text-align: center;
+    margin-top: 30px;
+}
