@@ -1,11 +1,13 @@
 import express from "express";
 import type { Express } from "express";
-import { json } from "zod";
+
+import clienteRoutes from "./routes/clienteRoutes.js";
 
 const app: Express = express();
 const PORT: number = 8081;
 
-app.use(express.json())
+app.use(express.json());
+app.use(clienteRoutes);
 
 app.listen(PORT, () => {
     console.log("O servidor está rodando em localhost" + PORT);

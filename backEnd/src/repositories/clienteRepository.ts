@@ -13,28 +13,28 @@ export default class ClienteRepository {
         return carros;
     } */
 
-    /* static async buscarPlaca(pPlaca: string) {
-        const carro = await prisma.cliente.findFirst({
+    static async buscarEmail(pEmail: string) {
+        const cliente = await prisma.cliente.findFirst({
             where: {
-                placa: {
-                    contains: pPlaca,
+                email: {
+                    contains: pEmail,
                     mode: "insensitive"
                 }
             }
-        });
+        })
 
-        return carro;
+        return cliente;
     }
- */
+    
     static async cadastar(cliente: Cliente) {
-        const clienteCriado = await prisma.cliente.create({
-            data: {
-                email: cliente.email,
-                senha: cliente.senha
-            }
-        });
+    const clienteCriado = await prisma.cliente.create({
+        data: {
+            email: cliente.email,
+            senha: cliente.senha
+        }
+    });
 
-        return clienteCriado;
-    }
+    return clienteCriado;
+}
 
 }

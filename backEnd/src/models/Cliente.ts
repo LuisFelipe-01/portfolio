@@ -32,7 +32,7 @@ export default class Cliente {
 
         }
 
-        this.email = novoEmail;
+        this._email = novoEmail;
 
     }
 
@@ -51,7 +51,7 @@ export default class Cliente {
         }
 
 
-        this.senha = novaSenha;
+        this._senha = novaSenha;
     }
 
     // ID

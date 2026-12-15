@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { z } from "zod";
 
-import ClienteRepository from "../repositories/clienteRepository,.js";
+import ClienteRepository from "../repositories/clienteRepository.js";
 import Cliente from "../models/Cliente.js";
 
 const createClienteSchema = z.object({
@@ -12,10 +12,17 @@ const createClienteSchema = z.object({
 
 
 class ClienteController {
-    async cadastrar(req: Request, res: Response): Promise<void> {
+    static async cadastrar(req: Request, res: Response): Promise<void> {
         try {
 
             const { email, senha } = createClienteSchema.parse(req.body);
+
+            const clienteExistente = await ClienteRepository.buscarEmail(email);
+
+            if (clienteExistente) {
+                res.status(400).json({ erro: "Cliente já cadastrado com este email" });
+                return;
+            }
 
             const cliente = new Cliente(email, senha);
 
@@ -25,6 +32,7 @@ class ClienteController {
                 mensagem: "Cliente cadastrado com sucesso",
                 clienteCriado
             });
+            
         } catch (error) {
             if (error instanceof z.ZodError) {
                 res.status(400).json({
@@ -51,3 +59,5 @@ class ClienteController {
         }
     }
 }
+
+export default ClienteController
