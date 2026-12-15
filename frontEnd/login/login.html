@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTFÓLIO</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+
+<body>
+    <header class="header">
+        <a href="./index.html" class="header__logo"><span>LF</span> Luis Felipe</a>
+
+        <a href="" class="header__req">Solicitar acesso</a>
+    </header>
+
+
+    <main class="hero">
+
+        <section class="hero__section">
+            <div class="hero__section-content">
+                <span class="hero__section-content--area"><i class="fa-solid fa-circle" style="font-size: 5px;"></i>
+                    Área Exclusiva</span>
+
+                <h1 class="hero__section-content--title">Ideias que ganham vida através do <span
+                        class="hero__section-content--title_span">código.</span></h1>
+
+                <p class="hero__section-content--desc">Entre para conhecer meus projetos, processos e experiências em
+                    desenvolvimento de sistemas e
+                    interfaces digitais.</p>
+
+                <article class="hero__section-content--code">
+                    <header class="hero__section-content--code_header">
+                        <i class="fa-solid fa-circle" style="color: #FF5F57; font-size: 10px;"></i>
+                        <i class="fa-solid fa-circle" style="color: #FEBC2E;font-size: 10px;"></i>
+                        <i class="fa-solid fa-circle" style="color: #28C840;font-size: 10px;"></i>
+                        <span>portfolio.ts</span>
+                    </header>
+
+                    <div class="hero__section-content-code_content">
+                        <p class="hero__section-content--code_object"><span
+                                class="hero__section-content--code_object-span1">const</span> <span
+                                class="hero__section-content--code_object-span2">developer</span> = {
+                        <ul class="hero__section-content--code_object-ul">
+                            <li class="hero__section-content--code_object-li">
+                                <p><span class="propriedades">nome:</span> "Luis Felipe"<span class="virgula">,</span>
+                                </p>
+                            </li>
+
+                            <li class="hero__section-content--code_object-li">
+                                <p><span class="propriedades">foco:</span> "experiências digitais"<span
+                                        class="virgula">,</span></p>
+                            </li>
+
+                            <li class="hero__section-content--code_object-li">
+                                <p><span class="propriedades">status:</span> "criando"</p>
+                            </li>
+                        </ul>
+                        <p class="hero__section-content--code-closing">};</p>
+                    </div>
+
+
+                </article>
+            </div>
+            <div class="hero__section-card">
+                <article class="hero__section-card--login">
+                    <span class="hero__section-card--login_acess">Acesso ao Portfólio</span>
+
+                    <h1 class="hero__section-card--login_title">Entre na sua conta</h1>
+
+                    <p class="hero__section-card--desc">Use suas credenciais para continuar.</p>
+
+                    <form id="form-login">
+                        <div class="email">
+                            <label for="email">E-mail</label>
+                            <input type="email" name="email" id="email" placeholder="seuemail@exemplo.com" required>
+                            <i class="fa-regular fa-envelope icon"></i>
+                        </div>
+
+                        <div class="senha">
+                            <label for="senha">Senha</label>
+                            <input type="password" name="senha" id="senha" placeholder="Digite sua senha" required>
+                            <i class="fa-solid fa-lock icon"></i>
+                        </div>
+
+                        <div class="checkbox__conect-grouped">
+                            <input type="checkbox" name="conect" id="conect" class="checkbox__conect">
+                            <label for="conect" class="label__conect">Manter conectado</label>
+                        </div>
+
+
+
+                        <button class="hero__section-card--login-btn">Entrar no portfólio <i
+                                class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <hr>
+
+                    <p class="hero__section-card--login_contact">Ainda não tem cadastro? <a href="">Cadastra-se</a></p>
+
+                </article>
+
+                <p class="copyright">© 2026 Luis Felipe · Desenvolvimento de sistemas </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const codeCard = document.querySelector('.hero__section-content--code');
+
+        // Valores atuais (onde o card está agora) e alvos (para onde ele deve ir)
+        let currentX = 0, currentY = 0;
+        let targetX = 0, targetY = 0;
+        let currentScale = 1, targetScale = 1;
+        let currentShadowOpacity = 0, targetShadowOpacity = 0;
+
+        // Fator de suavidade: quanto menor, mais "pesado" e fluido é o movimento (0.08 é bem orgânico)
+        const ease = 0.08;
+
+        codeCard.addEventListener('mousemove', (e) => {
+            const rect = codeCard.getBoundingClientRect();
+
+            // Normaliza a posição do mouse de -1 a 1 a partir do centro do card
+            const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            const normY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+
+            // Ângulo máximo de inclinação bem sutil (6 graus) para parecer natural
+            const maxTilt = 6;
+            targetX = -normY * maxTilt;
+            targetY = normX * maxTilt;
+
+            targetScale = 1.015; // Aproxima só um pouquinho
+            targetShadowOpacity = 0.22;
+        });
+
+        codeCard.addEventListener('mouseleave', () => {
+            // Zera os alvos para ele voltar flutuando suavemente ao repouso
+            targetX = 0;
+            targetY = 0;
+            targetScale = 1;
+            targetShadowOpacity = 0;
+        });
+
+        function animate() {
+            // Interpolação (aproxima o valor atual do valor alvo aos poucos)
+            currentX += (targetX - currentX) * ease;
+            currentY += (targetY - currentY) * ease;
+            currentScale += (targetScale - currentScale) * ease;
+            currentShadowOpacity += (targetShadowOpacity - currentShadowOpacity) * ease;
+
+            // Aplica a transformação 3D
+            codeCard.style.transform = `perspective(1000px) rotateX(${currentX.toFixed(3)}deg) rotateY(${currentY.toFixed(3)}deg) scale3d(${currentScale.toFixed(4)}, ${currentScale.toFixed(4)}, 1)`;
+
+            // Sombra suave que se desloca no sentido oposto à inclinação
+            const shadowX = (-currentY * 3).toFixed(2);
+            const shadowY = (currentX * 3 + 12).toFixed(2);
+            codeCard.style.boxShadow = `${shadowX}px ${shadowY}px 35px rgba(166, 0, 232, ${currentShadowOpacity.toFixed(3)})`;
+
+            requestAnimationFrame(animate);
+        }
+
+        // Inicia o loop de animação fluida
+        animate();
+
+
+
+        const form = document.getElementById("form-login");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault(); // impede o envio padrão
+
+            const email = document.getElementById("email").value;
+            const senha = document.getElementById("senha").value;
+
+            try {
+                const resposta = await fetch("http://localhost:8081/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, senha })
+                });
+
+                if (resposta.ok) {
+                    window.location.href = "../telaPortfolio/index.html"; // sua tela pronta
+                } else {
+                    const erro = await resposta.json();
+                    alert(erro.erro ?? "E-mail ou senha inválidos");
+                }
+            } catch {
+                alert("Não foi possível conectar ao servidor");
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PORTFÓLIO</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
         integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
@@ -75,33 +75,50 @@
                     <p class="hero__section-card--desc">Use suas credenciais para continuar.</p>
 
                     <form id="form-login">
+                        <!-- NOME -->
+                        <div class="nome">
+                            <label for="name">Nome completo</label>
+                            <input type="name" name="name" id="name" placeholder="Digite seu nome" required>
+                            <i class="fa-regular fa-user icon"></i>
+                        </div>
+
+                        <!-- EMAIL -->
                         <div class="email">
                             <label for="email">E-mail</label>
-                            <input type="email" name="email" id="email" placeholder="seuemail@exemplo.com" required>
+                            <input type="email" name="email" id="email" placeholder="seunome@exemplo.com" required>
                             <i class="fa-regular fa-envelope icon"></i>
                         </div>
 
+                        <!-- TELEFONE -->
+                        <div class="telefone">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" name="telefone" id="telefone" placeholder="(00) 00000-0000" required>
+                            <i class="fa-solid fa-phone icon"></i>
+                        </div>
+
+                        <!-- CPF -->
+                        <div class="cpf">
+                            <label for="cpf">CPF</label>
+                            <input type="text" name="cpf" id="cpf" placeholder="000.000.000-00" required>
+                            <i class="fa-regular fa-address-card icon"></i>
+                        </div>
+
+                        <!-- SENHA -->
                         <div class="senha">
                             <label for="senha">Senha</label>
                             <input type="password" name="senha" id="senha" placeholder="Digite sua senha" required>
                             <i class="fa-solid fa-lock icon"></i>
                         </div>
 
-                        <div class="checkbox__conect-grouped">
-                            <input type="checkbox" name="conect" id="conect" class="checkbox__conect">
-                            <label for="conect" class="label__conect">Manter conectado</label>
-                        </div>
 
-
-
-                        <button class="hero__section-card--login-btn">Entrar no portfólio <i
+                        <button class="hero__section-card--login-btn">Criar minha conta <i
                                 class="fa-solid fa-arrow-right"></i>
                         </button>
                     </form>
 
                     <hr>
 
-                    <p class="hero__section-card--login_contact">Ainda não tem acesso? <a href="">Fale comigo</a></p>
+                    <p class="hero__section-card--login_contact">Já possui uma conta <a href="">Entrar</a></p>
 
                 </article>
 
@@ -186,7 +203,7 @@
                 });
 
                 if (resposta.ok) {
-                    window.location.href = "./telaPortfolio/index.html"; // sua tela pronta
+                    window.location.href = "../telaPortfolio/index.html"; // sua tela pronta
                 } else {
                     const erro = await resposta.json();
                     alert(erro.erro ?? "E-mail ou senha inválidos");
