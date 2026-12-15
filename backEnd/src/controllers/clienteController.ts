@@ -1,11 +1,24 @@
 import type { Request, Response } from "express";
 import { z } from "zod";
+import bcrypt from "bcrypt";
 
 import ClienteRepository from "../repositories/clienteRepository.js";
 import Cliente from "../models/Cliente.js";
 
-const createClienteSchema = z.object({
+const registerClienteSchema = z.object({
+    nome: z.string().trim().min(3),
+
     email: z.string().trim().min(6).includes("@"),
+
+    telefone: z.string().trim().min(10),
+
+    cpf: z.string().trim().min(11),
+
+    senha: z.string().trim().min(8)
+})
+
+const loginClienteSchema = z.object({
+    email: z.string().trim().min(8).includes("@"),
 
     senha: z.string().trim().min(8)
 })
@@ -15,16 +28,16 @@ class ClienteController {
     static async cadastrar(req: Request, res: Response): Promise<void> {
         try {
 
-            const { email, senha } = createClienteSchema.parse(req.body);
+            const { nome, email, telefone, cpf, senha } = registerClienteSchema.parse(req.body);
 
-            const clienteExistente = await ClienteRepository.buscarEmail(email);
+            const clienteExistente = await ClienteRepository.buscarCpfExistente(cpf);
 
             if (clienteExistente) {
-                res.status(400).json({ erro: "Cliente já cadastrado com este email" });
+                res.status(400).json({ erro: "Este cliente já existe" });
                 return;
             }
 
-            const cliente = new Cliente(email, senha);
+            const cliente = new Cliente(nome, email, telefone, cpf, senha);
 
             const clienteCriado = await ClienteRepository.cadastar(cliente)
 
@@ -32,7 +45,7 @@ class ClienteController {
                 mensagem: "Cliente cadastrado com sucesso",
                 clienteCriado
             });
-            
+
         } catch (error) {
             if (error instanceof z.ZodError) {
                 res.status(400).json({
@@ -56,6 +69,48 @@ class ClienteController {
                 erro: "Erro interno no servidor ao cadastrar um veículo"
             });
 
+        }
+    }
+
+    static async login(req: Request, res: Response): Promise<void> {
+
+        try {
+
+            const { email, senha } = loginClienteSchema.parse(req.body);
+
+            const cliente = await ClienteRepository.buscarEmail(email);
+
+            if (!cliente || (!await bcrypt.compare(senha, cliente.senha))) {
+                res.status(401).json({ erro: "E-mail ou senha inválidos" });
+                return;
+            }
+
+            res.status(200).json({
+                mensagem: "Login realizado com sucesso",
+                cliente: { id: cliente.id, nome: cliente.nome }
+            });
+        } catch (error) {
+            if (error instanceof z.ZodError) {
+                res.status(400).json({
+                    error: "Os parâmetros enviados são inválidos",
+                    mensagem: error.issues.map(issue => issue.message)
+                });
+
+                return;
+            }
+
+            if (error instanceof Error) {
+                res.status(400).json({
+                    erro: error.message
+                });
+
+                return;
+            }
+
+            console.error("erro capturado ao cadastrar carro:", error);
+            res.status(500).json({
+                erro: "Erro interno no servidor ao cadastrar um veículo"
+            });
         }
     }
 }

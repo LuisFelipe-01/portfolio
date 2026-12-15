@@ -13,7 +13,7 @@
 
 <body>
     <header class="header">
-        <a href="./index.html" class="header__logo"><span>LF</span> Luis Felipe</a>
+        <a href="./cadastro.html" class="header__logo"><span>LF</span> Luis Felipe</a>
 
         <a href="" class="header__req">Solicitar acesso</a>
     </header>
@@ -78,7 +78,7 @@
                         <!-- NOME -->
                         <div class="nome">
                             <label for="name">Nome completo</label>
-                            <input type="name" name="name" id="name" placeholder="Digite seu nome" required>
+                            <input type="text" name="name" id="name" placeholder="Digite seu nome" required>
                             <i class="fa-regular fa-user icon"></i>
                         </div>
 
@@ -118,7 +118,8 @@
 
                     <hr>
 
-                    <p class="hero__section-card--login_contact">Já possui uma conta <a href="">Entrar</a></p>
+                    <p class="hero__section-card--login_contact">Já possui uma conta <a
+                            href="../login/login.html">Entrar</a></p>
 
                 </article>
 
@@ -190,23 +191,24 @@
         const form = document.getElementById("form-login");
 
         form.addEventListener("submit", async (e) => {
-            e.preventDefault(); // impede o envio padrão
+            e.preventDefault();
 
             const email = document.getElementById("email").value;
             const senha = document.getElementById("senha").value;
 
             try {
-                const resposta = await fetch("http://localhost:8081/login", {
+                const resposta = await fetch("http://localhost:8081/clientes", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ email, senha })
                 });
 
                 if (resposta.ok) {
-                    window.location.href = "../telaPortfolio/index.html"; // sua tela pronta
+                    alert("Conta criada! Faça login.");
+                    window.location.href = "../login/login.html";
                 } else {
                     const erro = await resposta.json();
-                    alert(erro.erro ?? "E-mail ou senha inválidos");
+                    alert(erro.erro ?? erro.mensagem?.join("\n") ?? "Não foi possível cadastrar");
                 }
             } catch {
                 alert("Não foi possível conectar ao servidor");

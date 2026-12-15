@@ -13,7 +13,10 @@ datasource db {
 }
 
 model Cliente {
-  id String @id @unique @default(uuid()) @db.Uuid
+  id String @id @default(uuid()) @db.Uuid
+  cpf String @unique @db.VarChar(20)
+  nome String @db.VarChar(50)
   email String @db.VarChar(50)
+  telefone String @db.VarChar(50)
   senha String @db.VarChar(50)
 }
